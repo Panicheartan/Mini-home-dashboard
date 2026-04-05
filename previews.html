@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Home Dashboard - 设计风格对比</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0a0a0f;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* Tab Navigation */
+    .tab-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #888;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 12px 0;
+    }
+
+    .tab {
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      background: transparent;
+    }
+
+    .tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab.active { color: #fff; background: rgba(99,102,241,0.3); }
+
+    .main-content { padding-top: 80px; }
+
+    /* Preview containers */
+    .preview { display: none; min-height: calc(100vh - 80px); }
+    .preview.active { display: block; }
+
+    /* ============================================
+       STYLE 1: GLASSMORPHISM
+       ============================================ */
+    .glass-bg {
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-bg .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .glass-bg .bg-orb-1 { width: 400px; height: 400px; background: #6366f1; top: -100px; right: -100px; }
+    .glass-bg .bg-orb-2 { width: 300px; height: 300px; background: #8b5cf6; bottom: -50px; left: -50px; }
+    .glass-bg .bg-orb-3 { width: 250px; height: 250px; background: #10b981; top: 40%; left: 30%; }
+
+    .glass-container { max-width: 1400px; margin: 0 auto; padding: 24px; position: relative; z-index: 1; }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 24px;
+      transition: all 0.2s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
+    }
+
+    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .logo-text { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .search-box { width: 320px; height: 44px; background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; display: flex; align-items: center; padding: 0 16px; gap: 12px; }
+    .search-box input { flex: 1; background: none; border: none; outline: none; color: #f1f5f9; font-size: 14px; }
+    .theme-btn { width: 44px; height: 44px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #f1f5f9; }
+
+    .bento-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+    .sidebar { grid-row: 1 / 3; }
+
+    .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .section-title svg { width: 18px; height: 18px; color: #6366f1; }
+
+    .device-list { display: flex; flex-direction: column; gap: 12px; }
+    .device-item { display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.03); border-radius: 16px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; }
+    .device-item:hover { background: rgba(255,255,255,0.08); }
+    .device-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .device-icon.blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    .device-icon.violet { background: linear-gradient(135deg, #8b5cf6, #a855f7); }
+    .device-icon.emerald { background: linear-gradient(135deg, #10b981, #14b8a6); }
+    .device-icon.pink { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+    .device-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .device-address { font-size: 12px; color: #64748b; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
+
+    .docker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+    .docker-item { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 12px; background: rgba(255,255,255,0.03); border-radius: 16px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; }
+    .docker-item:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .docker-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .docker-icon.cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+    .docker-icon.red { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .docker-icon.green { background: linear-gradient(135deg, #10b981, #06b6d4); }
+    .docker-icon.indigo { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .docker-icon.amber { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .docker-icon.blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    .docker-name { font-size: 13px; font-weight: 500; text-align: center; }
+    .docker-desc { font-size: 11px; color: #64748b; text-align: center; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .app-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 12px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; }
+    .app-item:hover { background: rgba(255,255,255,0.08); }
+    .app-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .app-name { font-size: 13px; font-weight: 500; }
+
+    .websites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+    .site-item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; background: rgba(255,255,255,0.03); border-radius: 14px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; }
+    .site-item:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .site-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; }
+    .site-name { font-size: 12px; font-weight: 500; text-align: center; }
+
+    /* ============================================
+       STYLE 2: MINIMALIST
+       ============================================ */
+    .minimal-bg { background: #fafafa; }
+    .minimal-container { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+    .minimal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 64px; padding-bottom: 32px; border-bottom: 1px solid #eee; }
+    .minimal-logo { font-size: 20px; font-weight: 700; color: #1a1a1a; letter-spacing: -0.5px; }
+    .minimal-nav { display: flex; gap: 32px; }
+    .minimal-nav a { font-size: 14px; color: #666; text-decoration: none; transition: color 0.2s; }
+    .minimal-nav a:hover { color: #1a1a1a; }
+    .minimal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .minimal-card { background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 28px; transition: all 0.2s; cursor: pointer; }
+    .minimal-card:hover { border-color: #ddd; box-shadow: 0 4px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
+    .minimal-card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
+    .minimal-card-title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+    .minimal-card-desc { font-size: 14px; color: #888; line-height: 1.5; }
+    .minimal-section-title { font-size: 13px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; margin-top: 48px; }
+    .minimal-list { display: flex; flex-direction: column; gap: 12px; }
+    .minimal-list-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #fff; border: 1px solid #eee; border-radius: 12px; transition: all 0.2s; cursor: pointer; }
+    .minimal-list-item:hover { border-color: #ddd; }
+    .minimal-list-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .minimal-list-title { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+    .minimal-list-desc { font-size: 12px; color: #999; }
+
+    /* ============================================
+       STYLE 3: BENTO GRID (Apple)
+       ============================================ */
+    .bento-apple-bg { background: #000; }
+    .bento-apple-container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .bento-apple-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .bento-apple-logo { font-size: 21px; font-weight: 600; color: #fff; }
+    .bento-apple-search { width: 240px; height: 36px; background: rgba(255,255,255,0.1); border: none; border-radius: 980px; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+    .bento-apple-search input { flex: 1; background: none; border: none; outline: none; color: #fff; font-size: 14px; }
+    .bento-apple-search input::placeholder { color: #666; }
+    .bento-apple-search svg { color: #666; }
+
+    .bento-apple-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto auto; gap: 16px; }
+    .bento-apple-card { background: rgba(255,255,255,0.05); border-radius: 24px; padding: 24px; transition: all 0.3s ease; cursor: pointer; }
+    .bento-apple-card:hover { background: rgba(255,255,255,0.08); }
+    .bento-apple-card.large { grid-column: span 2; }
+    .bento-apple-card.tall { grid-row: span 2; }
+    .bento-apple-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 16px; }
+    .bento-apple-title { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .bento-apple-subtitle { font-size: 14px; color: #666; }
+    .bento-apple-label { font-size: 12px; color: #666; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .bento-apple-apps { display: flex; flex-direction: column; gap: 12px; }
+    .bento-apple-app { display: flex; align-items: center; gap: 12px; }
+    .bento-apple-app-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .bento-apple-app-name { font-size: 14px; color: #fff; }
+    .bento-apple-website-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .bento-apple-site { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 16px; }
+    .bento-apple-site-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: white; }
+
+    /* ============================================
+       STYLE 4: DARK TECH (Vercel/Docker style)
+       ============================================ */
+    .dark-tech-bg { background: #000; position: relative; }
+    .dark-tech-bg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #333, transparent); }
+    .dark-tech-container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .dark-tech-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+    .dark-tech-logo { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #fff; }
+    .dark-tech-logo-icon { width: 32px; height: 32px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .dark-tech-nav { display: flex; gap: 8px; }
+    .dark-tech-nav a { padding: 8px 16px; font-size: 14px; color: #666; text-decoration: none; border-radius: 6px; transition: all 0.2s; }
+    .dark-tech-nav a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .dark-tech-nav a.active { color: #fff; }
+    .dark-tech-btn { padding: 10px 20px; background: #fff; color: #000; font-size: 14px; font-weight: 500; border: none; border-radius: 8px; cursor: pointer; }
+
+    .dark-tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .dark-tech-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.2s; }
+    .dark-tech-card:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
+    .dark-tech-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .dark-tech-card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .dark-tech-card-status { width: 8px; height: 8px; border-radius: 50%; }
+    .dark-tech-card-status.online { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .dark-tech-card-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .dark-tech-card-desc { font-size: 14px; color: #666; }
+    .dark-tech-card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; color: #666; text-decoration: none; transition: color 0.2s; }
+    .dark-tech-card-link:hover { color: #fff; }
+
+    .dark-tech-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .dark-tech-list-item { display: flex; align-items: center; gap: 16px; padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+    .dark-tech-list-item:hover { background: rgba(255,255,255,0.04); }
+    .dark-tech-list-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .dark-tech-list-info { flex: 1; }
+    .dark-tech-list-name { font-size: 14px; font-weight: 500; color: #fff; }
+    .dark-tech-list-addr { font-size: 12px; color: #555; font-family: monospace; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    @media (max-width: 1024px) {
+      .bento-grid, .minimal-grid, .bento-apple-grid, .dark-tech-grid, .dark-tech-list { grid-template-columns: 1fr; }
+      .bento-grid .sidebar { grid-row: auto; }
+      .two-col { grid-template-columns: 1fr; }
+      .bento-apple-card.large, .bento-apple-card.tall { grid-column: span 1; grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="tab-nav">
+    <span class="tab-title">风格预览</span>
+    <div class="tabs">
+      <button class="tab active" onclick="showPreview('glass')">玻璃拟态</button>
+      <button class="tab" onclick="showPreview('minimal')">极简主义</button>
+      <button class="tab" onclick="showPreview('bento')">Bento Grid</button>
+      <button class="tab" onclick="showPreview('tech')">深色科技</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- ============================================
+         STYLE 1: GLASSMORPHISM
+         ============================================ -->
+    <div id="glass" class="preview active glass-bg">
+      <div class="glass-container">
+        <div class="header">
+          <div class="logo">
+            <div class="logo-icon">🏠</div>
+            <span class="logo-text">Mini Home</span>
+          </div>
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+            <input type="text" placeholder="搜索设备、服务、网址...">
+          </div>
+          <button class="theme-btn">🌙</button>
+        </div>
+
+        <div class="bento-grid">
+          <div class="sidebar glass-card">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="6" height="6" rx="1"></rect><rect x="16" y="2" width="6" height="6" rx="1"></rect><rect x="9" y="16" width="6" height="6" rx="1"></rect><path d="M5 8v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path><path d="M12 12v4"></path></svg>
+              网络设备
+            </div>
+            <div class="device-list">
+              <a href="#" class="device-item"><div class="device-icon blue">📡</div><div><div class="device-name">光猫</div><div class="device-address">192.168.1.1</div></div><div class="status-dot"></div></a>
+              <a href="#" class="device-item"><div class="device-icon violet">🖥️</div><div><div class="device-name">软路由</div><div class="device-address">192.168.1.2</div></div><div class="status-dot"></div></a>
+              <a href="#" class="device-item"><div class="device-icon emerald">💾</div><div><div class="device-name">NAS</div><div class="device-address">192.168.1.6</div></div><div class="status-dot"></div></a>
+              <a href="#" class="device-item"><div class="device-icon pink">🖥️</div><div><div class="device-name">Mac Studio</div><div class="device-address">192.168.1.102</div></div><div class="status-dot"></div></a>
+            </div>
+          </div>
+
+          <div class="glass-card" style="grid-column: 2;">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              Docker 服务
+            </div>
+            <div class="docker-grid">
+              <a href="#" class="docker-item"><div class="docker-icon cyan">📦</div><div class="docker-name">Portainer</div><div class="docker-desc">容器管理</div></a>
+              <a href="#" class="docker-item"><div class="docker-icon red">🔄</div><div class="docker-name">Node-RED</div><div class="docker-desc">自动化</div></a>
+              <a href="#" class="docker-item"><div class="docker-icon green">📊</div><div class="docker-name">Uptime Kuma</div><div class="docker-desc">服务监控</div></a>
+              <a href="#" class="docker-item"><div class="docker-icon indigo">▶️</div><div class="docker-name">Sonarr</div><div class="docker-desc">电视管理</div></a>
+              <a href="#" class="docker-item"><div class="docker-icon amber">🎬</div><div class="docker-name">Radarr</div><div class="docker-desc">电影管理</div></a>
+              <a href="#" class="docker-item"><div class="docker-icon blue">🏠</div><div class="docker-name">Home Assistant</div><div class="docker-desc">智能家居</div></a>
+            </div>
+          </div>
+
+          <div style="grid-column: 2;">
+            <div class="two-col">
+              <div class="glass-card">
+                <div class="section-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+                  NAS 应用
+                </div>
+                <div class="app-grid">
+                  <a href="#" class="app-item"><div class="app-icon" style="background: linear-gradient(135deg, #f59e0b, #eab308);">🎥</div><div class="app-name">Plex</div></a>
+                  <a href="#" class="app-item"><div class="app-icon" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">📝</div><div class="app-name">WordPress</div></a>
+                </div>
+              </div>
+              <div class="glass-card">
+                <div class="section-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  Mac Studio
+                </div>
+                <div class="app-grid">
+                  <a href="#" class="app-item"><div class="app-icon" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">🤖</div><div class="app-name">Open WebUI</div></a>
+                  <a href="#" class="app-item"><div class="app-icon" style="background: linear-gradient(135deg, #14b8a6, #10b981);">🔧</div><div class="app-name">Gitea</div></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="grid-column: 1 / 3;">
+            <div class="section-title" style="margin-bottom: 0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              常用网站
+            </div>
+            <div class="websites-grid" style="margin-top: 20px;">
+              <a href="#" class="site-item"><div class="site-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">G</div><div class="site-name">Google</div></a>
+              <a href="#" class="site-item"><div class="site-icon" style="background: linear-gradient(135deg, #1da1f2, #0d8ed9);">𝕏</div><div class="site-name">Twitter</div></a>
+              <a href="#" class="site-item"><div class="site-icon" style="background: linear-gradient(135deg, #ff0000, #cc0000);">▶</div><div class="site-name">YouTube</div></a>
+              <a href="#" class="site-item"><div class="site-icon" style="background: linear-gradient(135deg, #5865f2, #4752c4);">D</div><div class="site-name">Discord</div></a>
+              <a href="#" class="site-item"><div class="site-icon" style="background: linear-gradient(135deg, #10b981, #059669);">GH</div><div class="site-name">GitHub</div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         STYLE 2: MINIMALIST
+         ============================================ -->
+    <div id="minimal" class="preview minimal-bg">
+      <div class="minimal-container">
+        <div class="minimal-header">
+          <div class="minimal-logo">Mini Home</div>
+          <nav class="minimal-nav">
+            <a href="#">设备</a>
+            <a href="#">服务</a>
+            <a href="#">网站</a>
+          </nav>
+        </div>
+
+        <div class="minimal-section-title">网络设备</div>
+        <div class="minimal-list">
+          <a href="#" class="minimal-list-item">
+            <div class="minimal-list-icon" style="background: #f0f9ff;">📡</div>
+            <div><div class="minimal-list-title">光猫</div><div class="minimal-list-desc">192.168.1.1</div></div>
+          </a>
+          <a href="#" class="minimal-list-item">
+            <div class="minimal-list-icon" style="background: #fdf4ff;">🖥️</div>
+            <div><div class="minimal-list-title">软路由</div><div class="minimal-list-desc">192.168.1.2</div></div>
+          </a>
+          <a href="#" class="minimal-list-item">
+            <div class="minimal-list-icon" style="background: #ecfdf5;">💾</div>
+            <div><div class="minimal-list-title">NAS</div><div class="minimal-list-desc">192.168.1.6:8080</div></div>
+          </a>
+        </div>
+
+        <div class="minimal-section-title">Docker 服务</div>
+        <div class="minimal-grid">
+          <a href="#" class="minimal-card">
+            <div class="minimal-card-icon" style="background: #f0f9ff;">📦</div>
+            <div class="minimal-card-title">Portainer</div>
+            <div class="minimal-card-desc">Docker 容器可视化管理</div>
+          </a>
+          <a href="#" class="minimal-card">
+            <div class="minimal-card-icon" style="background: #fef2f2;">🔄</div>
+            <div class="minimal-card-title">Node-RED</div>
+            <div class="minimal-card-desc">低代码自动化流程</div>
+          </a>
+          <a href="#" class="minimal-card">
+            <div class="minimal-card-icon" style="background: #ecfdf5;">📊</div>
+            <div class="minimal-card-title">Uptime Kuma</div>
+            <div class="minimal-card-desc">自托管服务监控</div>
+          </a>
+          <a href="#" class="minimal-card">
+            <div class="minimal-card-icon" style="background: #fdf4ff;">🏠</div>
+            <div class="minimal-card-title">Home Assistant</div>
+            <div class="minimal-card-desc">智能家居平台</div>
+          </a>
+          <a href="#" class="minimal-card">
+            <div class="minimal-card-icon" style="background: #fff7ed;">⚡</div>
+            <div class="minimal-card-title">n8n</div>
+            <div class="minimal-card-desc">工作流自动化</div>
+          </a>
+          <a href="#" class="minimal-card">
+            <div class="minimal-card-icon" style="background: #fdf4ff;">🤖</div>
+            <div class="minimal-card-title">Open WebUI</div>
+            <div class="minimal-card-desc">AI 聊天界面</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         STYLE 3: BENTO GRID (Apple style)
+         ============================================ -->
+    <div id="bento" class="preview bento-apple-bg">
+      <div class="bento-apple-container">
+        <div class="bento-apple-header">
+          <div class="bento-apple-logo">Mini Home</div>
+          <div class="bento-apple-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+            <input type="text" placeholder="搜索...">
+          </div>
+        </div>
+
+        <div class="bento-apple-grid">
+          <div class="bento-apple-card tall">
+            <div class="bento-apple-label">网络设备</div>
+            <div class="bento-apple-apps">
+              <a href="#" class="bento-apple-app"><div class="bento-apple-app-icon" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">📡</div><span class="bento-apple-app-name">光猫 · 192.168.1.1</span></a>
+              <a href="#" class="bento-apple-app"><div class="bento-apple-app-icon" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">🖥️</div><span class="bento-apple-app-name">软路由 · 192.168.1.2</span></a>
+              <a href="#" class="bento-apple-app"><div class="bento-apple-app-icon" style="background: linear-gradient(135deg, #10b981, #14b8a6);">💾</div><span class="bento-apple-app-name">NAS · 192.168.1.6</span></a>
+              <a href="#" class="bento-apple-app"><div class="bento-apple-app-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">🖥️</div><span class="bento-apple-app-name">Mac Studio · 192.168.1.102</span></a>
+            </div>
+          </div>
+
+          <div class="bento-apple-card large">
+            <div class="bento-apple-label">Docker 服务</div>
+            <div class="bento-apple-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">📦</div>
+            <div class="bento-apple-title">8 个服务运行中</div>
+            <div class="bento-apple-subtitle">Portainer, Node-RED, Uptime Kuma, Sonarr, Radarr...</div>
+          </div>
+
+          <div class="bento-apple-card">
+            <div class="bento-apple-label">NAS</div>
+            <div class="bento-apple-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">🎥</div>
+            <div class="bento-apple-title">Plex</div>
+            <div class="bento-apple-subtitle">媒体服务器</div>
+          </div>
+
+          <div class="bento-apple-card">
+            <div class="bento-apple-label">AI</div>
+            <div class="bento-apple-icon" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">🤖</div>
+            <div class="bento-apple-title">Open WebUI</div>
+            <div class="bento-apple-subtitle">本地 AI 聊天</div>
+          </div>
+
+          <div class="bento-apple-card large" style="grid-column: span 2;">
+            <div class="bento-apple-label">常用网站</div>
+            <div class="bento-apple-website-grid">
+              <a href="#" class="bento-apple-site"><div class="bento-apple-site-icon" style="background: #4285f4;">G</div><span style="color:#fff;font-size:12px;">Google</span></a>
+              <a href="#" class="bento-apple-site"><div class="bento-apple-site-icon" style="background: #1da1f2;">𝕏</div><span style="color:#fff;font-size:12px;">Twitter</span></a>
+              <a href="#" class="bento-apple-site"><div class="bento-apple-site-icon" style="background: #ff0000;">▶</div><span style="color:#fff;font-size:12px;">YouTube</span></a>
+              <a href="#" class="bento-apple-site"><div class="bento-apple-site-icon" style="background: #5865f2;">D</div><span style="color:#fff;font-size:12px;">Discord</span></a>
+              <a href="#" class="bento-apple-site"><div class="bento-apple-site-icon" style="background: #24292e;">GH</div><span style="color:#fff;font-size:12px;">GitHub</span></a>
+              <a href="#" class="bento-apple-site"><div class="bento-apple-site-icon" style="background: #10b981;">LN</div><span style="color:#fff;font-size:12px;">LinkedIn</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         STYLE 4: DARK TECH
+         ============================================ -->
+    <div id="tech" class="preview dark-tech-bg">
+      <div class="dark-tech-container">
+        <div class="dark-tech-header">
+          <div class="dark-tech-logo">
+            <div class="dark-tech-logo-icon">🏠</div>
+            Mini Home
+          </div>
+          <nav class="dark-tech-nav">
+            <a href="#" class="active">概览</a>
+            <a href="#">设备</a>
+            <a href="#">服务</a>
+            <a href="#">网站</a>
+          </nav>
+          <button class="dark-tech-btn">设置</button>
+        </div>
+
+        <div class="dark-tech-grid">
+          <div class="dark-tech-card">
+            <div class="dark-tech-card-header">
+              <div class="dark-tech-card-icon" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">📡</div>
+              <div class="dark-tech-card-status online"></div>
+            </div>
+            <div class="dark-tech-card-title">光猫</div>
+            <div class="dark-tech-card-desc">192.168.1.1</div>
+            <a href="#" class="dark-tech-card-link">访问 →</a>
+          </div>
+
+          <div class="dark-tech-card">
+            <div class="dark-tech-card-header">
+              <div class="dark-tech-card-icon" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">🖥️</div>
+              <div class="dark-tech-card-status online"></div>
+            </div>
+            <div class="dark-tech-card-title">软路由</div>
+            <div class="dark-tech-card-desc">192.168.1.2</div>
+            <a href="#" class="dark-tech-card-link">访问 →</a>
+          </div>
+
+          <div class="dark-tech-card">
+            <div class="dark-tech-card-header">
+              <div class="dark-tech-card-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">💾</div>
+              <div class="dark-tech-card-status online"></div>
+            </div>
+            <div class="dark-tech-card-title">NAS</div>
+            <div class="dark-tech-card-desc">192.168.1.6:8080</div>
+            <a href="#" class="dark-tech-card-link">访问 →</a>
+          </div>
+        </div>
+
+        <div style="margin-top: 48px;">
+          <div style="font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px;">Docker 服务</div>
+          <div class="dark-tech-list">
+            <a href="#" class="dark-tech-list-item">
+              <div class="dark-tech-list-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">📦</div>
+              <div class="dark-tech-list-info"><div class="dark-tech-list-name">Portainer</div><div class="dark-tech-list-addr">192.168.1.6:9000</div></div>
+            </a>
+            <a href="#" class="dark-tech-list-item">
+              <div class="dark-tech-list-icon" style="background: linear-gradient(135deg, #ef4444, #f97316);">🔄</div>
+              <div class="dark-tech-list-info"><div class="dark-tech-list-name">Node-RED</div><div class="dark-tech-list-addr">192.168.1.6:1880</div></div>
+            </a>
+            <a href="#" class="dark-tech-list-item">
+              <div class="dark-tech-list-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">📊</div>
+              <div class="dark-tech-list-info"><div class="dark-tech-list-name">Uptime Kuma</div><div class="dark-tech-list-addr">192.168.1.6:3002</div></div>
+            </a>
+            <a href="#" class="dark-tech-list-item">
+              <div class="dark-tech-list-icon" style="background: linear-gradient(135deg, #8b5cf6, #a855f7);">🤖</div>
+              <div class="dark-tech-list-info"><div class="dark-tech-list-name">Home Assistant</div><div class="dark-tech-list-addr">192.168.1.6:8123</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showPreview(id) {
+      document.querySelectorAll('.preview').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -21,6 +21,7 @@ import {
   Layers,
   Cpu,
   Search,
+  Router,
 } from 'lucide-react';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
