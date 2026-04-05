@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import {
-  Router,
+  Network,
   Server,
   HardDrive,
   Monitor,
@@ -17,64 +17,25 @@ import {
   Bot,
   Gauge,
   FolderSync,
-  Pin,
-  PinOff,
   LayoutGrid,
   Layers,
   Cpu,
-  Wifi,
-  Zap,
-  Sun,
-  CloudRain,
-  Snowflake,
-  Pickaxe,
-  Shovel,
-  Fish,
-  Axe,
-  Heart,
-  Battery,
-  Droplets,
+  Search,
+  Router,
 } from 'lucide-react';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeToggle } from './components/ThemeToggle';
-import { HeartHealth } from './components/stardew/HeartHealth';
-import { GoldDisplay } from './components/stardew/GoldDisplay';
-import { StardewTime, SimpleStardewTime } from './components/stardew/StardewTime';
 import { LoginPage } from './components/LoginPage';
 import { WebsitesPage } from './components/WebsitesPage';
 import { CategoryDetailPage } from './components/CategoryDetailPage';
-import { Button } from '@/components/ui/button';
 import { allCategories } from '@/data/websites';
 import { usePinnedSites } from '@/hooks/usePinnedSites';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { getSiteColor, getSiteInitial } from '@/lib/utils';
 import type { NetworkDevice, AppService, Site } from '@/types';
 
-const APP_VERSION = '2.2.0-Stardew';
-
-// 季节配置
-const SEASONS = [
-  { name: '春', color: '#7CB342', icon: '🌸' },
-  { name: '夏', color: '#F9A825', icon: '☀️' },
-  { name: '秋', color: '#D84315', icon: '🍂' },
-  { name: '冬', color: '#42A5F5', icon: '❄️' },
-];
-
-// 天气类型
-const WEATHER_TYPES = [
-  { type: 'sunny', icon: Sun, label: '晴朗', color: '#FFD54F' },
-  { type: 'rainy', icon: CloudRain, label: '下雨', color: '#64B5F6' },
-  { type: 'snowy', icon: Snowflake, label: '下雪', color: '#90CAF9' },
-];
-
-// 工具栏项目
-const TOOLBAR_ITEMS = [
-  { icon: Pickaxe, name: '设备管理', color: '#8B7355', active: true },
-  { icon: Shovel, name: 'Docker服务', color: '#4A7C59' },
-  { icon: Axe, name: 'NAS管理', color: '#D4A574' },
-  { icon: Fish, name: '网站导航', color: '#5C4033' },
-];
+const APP_VERSION = '2.3.0';
 
 // Network devices
 const networkDevices: NetworkDevice[] = [
@@ -117,276 +78,11 @@ const macStudioApps: AppService[] = [
   { name: 'OpenCode', address: '192.168.1.102:8080', description: 'AI编码助手', icon: Cpu, color: 'from-cyan-600 to-blue-600', href: 'http://192.168.1.102:8080' },
 ];
 
-// 获取当前季节
-function getCurrentSeason() {
-  const month = new Date().getMonth();
-  const seasonIndex = Math.floor(month / 3) % 4;
-  return SEASONS[seasonIndex];
-}
+// Main Dashboard with glassmorphism bento grid layout
+function Dashboard() {
+  const { logout } = useAuth();
 
-// 获取模拟天气
-function getWeather() {
-  const hour = new Date().getHours();
-  if (hour < 6 || hour > 20) return WEATHER_TYPES[0]; // 晴天
-  return WEATHER_TYPES[0]; // 默认晴天
-}
-
-// 顶部状态栏组件
-function StatusBar() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const season = getCurrentSeason();
-  const weather = getWeather();
-  const WeatherIcon = weather.icon;
-  
-  const [energy, setEnergy] = useState(95);
-  const [health, setHealth] = useState(100);
-
-  // 计算总金币
-  const totalGold = useMemo(() => {
-    return (networkDevices.length * 100) + (dockerApps.length * 50) + (nasApps.length * 30) + (macStudioApps.length * 40);
-  }, []);
-
-  return (
-    <div className={`stardew-dialog-header px-4 py-3 flex items-center justify-between`}>
-      {/* 左侧：日期和季节 */}
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl">{season.icon}</span>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-[#5C4033] dark:text-[#D4C4A8]" style={{ textShadow: '1px 1px 0 rgba(0,0,0,0.1)' }}>
-              {season.name}季
-            </span>
-            <SimpleStardewTime />
-          </div>
-        </div>
-        
-        {/* 分隔线 */}
-        <div className={`w-px h-8 ${isDark ? 'bg-[#5C4A3D]' : 'bg-[#8B7355]/50'}`} />
-        
-        {/* 天气 */}
-        <div className="flex items-center gap-2">
-          <WeatherIcon className="w-5 h-5" style={{ color: weather.color }} />
-          <span className="text-sm text-[#5C4033] dark:text-[#D4C4A8]">{weather.label}</span>
-        </div>
-      </div>
-
-      {/* 中间：金币 */}
-      <GoldDisplay amount={totalGold} size="md" />
-
-      {/* 右侧：能量和生命值 */}
-      <div className="flex items-center gap-4">
-        {/* 能量条 */}
-        <div className="flex items-center gap-2">
-          <Zap className="w-4 h-4 text-yellow-500" />
-          <div className="w-20 h-3 bg-[#D4C4A8] dark:bg-[#2A2520] rounded-sm border-2 border-[#8B7355] overflow-hidden">
-            <div 
-              className="h-full bg-gradient-to-r from-yellow-400 to-yellow-500 transition-all duration-500"
-              style={{ width: `${energy}%` }}
-            />
-          </div>
-        </div>
-        
-        {/* 生命值 */}
-        <div className="flex items-center gap-2">
-          <Heart className="w-4 h-4 text-red-500 fill-red-500" />
-          <HeartHealth health={health} size="sm" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// 背包格子组件
-function InventorySlot({ 
-  children, 
-  className = '', 
-  selected = false,
-  onClick,
-  tooltip
-}: { 
-  children?: React.ReactNode; 
-  className?: string;
-  selected?: boolean;
-  onClick?: () => void;
-  tooltip?: string;
-}) {
-  return (
-    <div
-      onClick={onClick}
-      title={tooltip}
-      className={`inventory-slot relative flex items-center justify-center p-2 cursor-pointer transition-all duration-100 ${selected ? 'selected' : ''} ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-// 设备卡片（格子形式）
-function DeviceInventoryItem({ device, index }: { device: NetworkDevice; index: number }) {
-  const Icon = device.icon;
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <a
-      href={device.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <InventorySlot selected={isHovered} tooltip={`${device.name} - ${device.description}`}>
-        <div className="flex flex-col items-center gap-1 w-full">
-          <div className={`w-10 h-10 rounded flex items-center justify-center bg-gradient-to-br ${device.color}`}>
-            <Icon className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xs font-bold text-[#5C4033] dark:text-[#D4C4A8] truncate w-full text-center">
-            {device.name}
-          </span>
-          <span className="text-[10px] text-[#8B7355] dark:text-[#8B7355] truncate w-full text-center">
-            {device.address}
-          </span>
-        </div>
-      </InventorySlot>
-    </a>
-  );
-}
-
-// 应用卡片（格子形式）
-function AppInventoryItem({ app, index }: { app: AppService; index: number }) {
-  const Icon = app.icon;
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <a
-      href={app.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <InventorySlot selected={isHovered} tooltip={`${app.name} - ${app.description}`}>
-        <div className="flex flex-col items-center gap-1 w-full">
-          <div className={`w-9 h-9 rounded flex items-center justify-center bg-gradient-to-br ${app.color}`}>
-            <Icon className="w-4 h-4 text-white" />
-          </div>
-          <span className="text-xs font-bold text-[#5C4033] dark:text-[#D4C4A8] truncate w-full text-center">
-            {app.name}
-          </span>
-        </div>
-      </InventorySlot>
-    </a>
-  );
-}
-
-// 网站卡片（格子形式）
-function SiteInventoryItem({ site, categoryId, index }: { site: Site; categoryId: string; index: number }) {
-  const color = getSiteColor(site.url);
-  const { isPinned, pinSite, unpinSite } = usePinnedSites();
-  const pinned = isPinned(site.url, categoryId);
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <div className="relative group">
-      <a
-        href={site.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <InventorySlot selected={isHovered} tooltip={site.name}>
-          <div className="flex flex-col items-center gap-1 w-full">
-            <div className={`w-9 h-9 rounded flex items-center justify-center bg-gradient-to-br ${color}`}>
-              <span className="text-sm font-bold text-white">{getSiteInitial(site.name)}</span>
-            </div>
-            <span className="text-[10px] font-bold text-[#5C4033] dark:text-[#D4C4A8] truncate w-full text-center">
-              {site.name}
-            </span>
-          </div>
-        </InventorySlot>
-      </a>
-      {/* 固定按钮 */}
-      <button
-        onClick={(e) => {
-          e.preventDefault();
-          if (pinned) unpinSite(site.url, categoryId);
-          else pinSite({ name: site.name, url: site.url, categoryId, subCategoryId: '' });
-        }}
-        className={`absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center transition-all ${
-          pinned 
-            ? 'bg-amber-500 text-white opacity-100' 
-            : 'bg-[#8B7355] text-white opacity-0 group-hover:opacity-100'
-        }`}
-        style={{ fontSize: '10px' }}
-      >
-        {pinned ? '★' : '☆'}
-      </button>
-    </div>
-  );
-}
-
-// 背包面板标题
-function InventoryPanelTitle({ icon: Icon, title, count }: { icon: React.ElementType; title: string; count?: number }) {
-  return (
-    <div className="flex items-center gap-2 mb-3 px-1">
-      <Icon className="w-4 h-4 text-[#8B7355] dark:text-[#D4A574]" />
-      <span className="text-sm font-bold text-[#5C4033] dark:text-[#D4C4A8]">{title}</span>
-      {count !== undefined && (
-        <span className="text-xs px-1.5 py-0.5 rounded bg-[#D4C4A8] dark:bg-[#3A3530] text-[#8B7355] dark:text-[#A68B6A]">
-          {count}
-        </span>
-      )}
-    </div>
-  );
-}
-
-// 底部工具栏
-function BottomToolbar() {
-  const [activeTool, setActiveTool] = useState(0);
-
-  return (
-    <div className="stardew-toolbar px-4 py-2 flex items-center justify-center gap-2">
-      {TOOLBAR_ITEMS.map((tool, index) => {
-        const Icon = tool.icon;
-        const isActive = activeTool === index;
-        return (
-          <button
-            key={index}
-            onClick={() => setActiveTool(index)}
-            className={`toolbar-slot ${isActive ? 'active' : ''}`}
-            title={tool.name}
-          >
-            <Icon className="w-5 h-5" style={{ color: isActive ? '#fff' : tool.color }} />
-            {isActive && (
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs whitespace-nowrap px-2 py-0.5 rounded bg-[#5C4033] text-white">
-                {tool.name}
-              </span>
-            )}
-          </button>
-        );
-      })}
-      
-      {/* 分隔 */}
-      <div className="w-px h-8 bg-[#8B7355]/30 mx-2" />
-      
-      {/* 系统按钮 */}
-      <button className="toolbar-slot" title="设置">
-        <Settings className="w-5 h-5 text-[#8B7355]" />
-      </button>
-    </div>
-  );
-}
-
-// 主面板
-function MainPanel() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  
-  // 获取所有网站
+  // Get all sites for websites section
   const allSites = useMemo(() => {
     const sites: { site: Site; categoryId: string }[] = [];
     allCategories.forEach(cat => {
@@ -400,109 +96,204 @@ function MainPanel() {
   }, []);
 
   return (
-    <div className="flex-1 overflow-auto p-4">
-      {/* 背包区域 */}
-      <div className="stardew-inventory-panel p-4">
-        {/* 网络设备背包 */}
-        <div className="mb-6">
-          <InventoryPanelTitle icon={Router} title="网络设备" count={networkDevices.length} />
-          <div className="inventory-grid">
-            {networkDevices.map((device, index) => (
-              <DeviceInventoryItem key={device.name} device={device} index={index} />
-            ))}
-          </div>
-        </div>
-
-        {/* Docker服务背包 */}
-        <div className="mb-6">
-          <InventoryPanelTitle icon={Layers} title="Docker 服务" count={dockerApps.length} />
-          <div className="inventory-grid">
-            {dockerApps.map((app, index) => (
-              <AppInventoryItem key={app.name} app={app} index={index} />
-            ))}
-          </div>
-        </div>
-
-        {/* NAS和Mac Studio背包（并排） */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <InventoryPanelTitle icon={HardDrive} title="NAS 应用" count={nasApps.length} />
-            <div className="inventory-grid">
-              {nasApps.map((app, index) => (
-                <AppInventoryItem key={app.name} app={app} index={index} />
-              ))}
-            </div>
-          </div>
-          
-          <div>
-            <InventoryPanelTitle icon={Monitor} title="Mac Studio" count={macStudioApps.length} />
-            <div className="inventory-grid">
-              {macStudioApps.map((app, index) => (
-                <AppInventoryItem key={app.name} app={app} index={index} />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 常用网站背包 */}
-        <div className="mt-6">
-          <div className="flex items-center justify-between mb-3 px-1">
-            <InventoryPanelTitle icon={Globe} title="常用网站" count={allSites.length} />
-            <Link to="/websites" className="text-xs text-[#4A7C59] hover:text-[#5A8C69] font-medium">
-              查看全部 →
-            </Link>
-          </div>
-          <div className="inventory-grid">
-            {allSites.slice(0, 12).map(({ site, categoryId }, index) => (
-              <SiteInventoryItem key={site.url} site={site} categoryId={categoryId} index={index} />
-            ))}
-          </div>
-        </div>
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="bg-orb bg-orb-1 w-[400px] h-[400px] -top-[100px] -right-[100px] absolute" />
+        <div className="bg-orb bg-orb-2 w-[300px] h-[300px] -bottom-[50px] -left-[50px] absolute" />
+        <div className="bg-orb bg-orb-3 w-[250px] h-[250px] top-[40%] left-[30%] absolute" />
       </div>
-    </div>
-  );
-}
 
-// 主仪表板
-function Dashboard() {
-  const { logout } = useAuth();
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
+      {/* Content */}
+      <div className="relative z-10 w-full px-6 py-8">
+        {/* Header */}
+        <header className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-xl flex items-center justify-center text-xl">
+              🏠
+            </div>
+            <span className="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+              Mini Home
+            </span>
+          </div>
 
-  return (
-    <div className="stardew-game-container min-h-screen flex flex-col">
-      {/* 游戏背景 */}
-      <div className="stardew-bg-pattern absolute inset-0 pointer-events-none" />
-      
-      {/* 顶部状态栏 */}
-      <header className="relative z-10">
-        <StatusBar />
-      </header>
+          <div className="search-box">
+            <Search className="w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="搜索设备、服务、网址..."
+              className="flex-1 bg-transparent border-none outline-none text-sm"
+            />
+          </div>
 
-      {/* 主内容区 */}
-      <MainPanel />
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+          </div>
+        </header>
 
-      {/* 底部工具栏 */}
-      <footer className="relative z-10 pb-4">
-        <BottomToolbar />
-        
-        {/* 版本信息 */}
-        <div className="text-center mt-2">
-          <span className="text-[10px] text-[#8B7355] dark:text-[#5C4A3D]">
-            Mini-Home Dashboard v{APP_VERSION}
-          </span>
+        {/* Main Grid */}
+        <div className="grid grid-cols-[280px_1fr] gap-6">
+          {/* Sidebar - Network Devices */}
+          <div className="glass-card">
+            <div className="flex items-center gap-2 mb-5">
+              <Network className="w-4 h-4 text-primary" />
+              <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                网络设备
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              {networkDevices.map((device) => {
+                const Icon = device.icon;
+                return (
+                  <a
+                    key={device.name}
+                    href={device.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="device-item"
+                  >
+                    <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${device.color} flex items-center justify-center`}>
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-semibold">{device.name}</div>
+                      <div className="text-xs text-muted-foreground font-mono">
+                        {device.address}
+                      </div>
+                    </div>
+                    <div className="status-dot" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Main Content */}
+          <div className="flex flex-col gap-6">
+            {/* Docker Services - Large Card */}
+            <div className="glass-card">
+              <div className="flex items-center gap-2 mb-5">
+                <Container className="w-4 h-4 text-primary" />
+                <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                  Docker 服务
+                </span>
+              </div>
+
+              <div className="docker-grid">
+                {dockerApps.map((app) => {
+                  const Icon = app.icon;
+                  return (
+                    <a
+                      key={app.name}
+                      href={app.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="docker-item"
+                    >
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${app.color} flex items-center justify-center`}>
+                        <Icon className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="text-sm font-medium">{app.name}</span>
+                      <span className="text-xs text-muted-foreground">{app.description}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Two Column: NAS + Mac Studio */}
+            <div className="grid grid-cols-2 gap-6">
+              {/* NAS Apps */}
+              <div className="glass-card">
+                <div className="flex items-center gap-2 mb-4">
+                  <HardDrive className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                    NAS 应用
+                  </span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {nasApps.map((app) => {
+                    const Icon = app.icon;
+                    return (
+                      <a key={app.name} href={app.href} target="_blank" rel="noopener noreferrer" className="device-item">
+                        <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${app.color} flex items-center justify-center`}>
+                          <Icon className="w-4 h-4 text-white" />
+                        </div>
+                        <span className="text-sm font-medium">{app.name}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Mac Studio */}
+              <div className="glass-card">
+                <div className="flex items-center gap-2 mb-4">
+                  <Monitor className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                    Mac Studio
+                  </span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {macStudioApps.map((app) => {
+                    const Icon = app.icon;
+                    return (
+                      <a key={app.name} href={app.href} target="_blank" rel="noopener noreferrer" className="device-item">
+                        <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${app.color} flex items-center justify-center`}>
+                          <Icon className="w-4 h-4 text-white" />
+                        </div>
+                        <span className="text-sm font-medium">{app.name}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Websites Section */}
+            <div className="glass-card">
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                    常用网站
+                  </span>
+                </div>
+                <Link to="/websites" className="text-sm text-indigo-400 hover:text-indigo-300 font-medium">
+                  查看全部 →
+                </Link>
+              </div>
+
+              <div className="websites-grid">
+                {allSites.slice(0, 12).map(({ site, categoryId }) => (
+                  <a
+                    key={site.url}
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-item"
+                  >
+                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${getSiteColor(site.url)} flex items-center justify-center`}>
+                      <span className="text-sm font-bold text-white">
+                        {getSiteInitial(site.name)}
+                      </span>
+                    </div>
+                    <span className="text-xs font-medium">{site.name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-      </footer>
 
-      {/* 退出按钮（悬浮） */}
-      <button
-        onClick={logout}
-        className="fixed top-4 right-4 z-50 stardew-btn-sm flex items-center gap-1 px-3 py-1.5"
-        title="退出登录"
-      >
-        <LogOut className="w-4 h-4" />
-        <span className="text-xs">退出</span>
-      </button>
+        {/* Footer */}
+        <footer className="mt-8 text-center">
+          <span className="text-xs text-muted-foreground">
+            Mini Home Dashboard v{APP_VERSION}
+          </span>
+        </footer>
+      </div>
     </div>
   );
 }

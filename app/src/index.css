@@ -4,450 +4,381 @@
 
 @layer base {
   :root {
-    /* ========================================
-       Stardew Valley Theme 2026
-       星露谷物语风格主题
-       ======================================== */
-    
-    /* Light Theme - Stardew Valley Style */
-    --background: 43 38% 94%; /* #F5F1E8 暖米色 */
-    --foreground: 28 30% 25%; /* 深木色文字 */
-    
-    /* Card system - Wood colors */
-    --card: 38 35% 89%; /* #E8DCC4 浅木色 */
-    --card-foreground: 28 30% 25%;
-    --card-elevated: 36 28% 80%; /* #D4C4A8 */
-    --card-subtle: 40 32% 85%;
-    
-    /* Popover & overlays - Wood panel */
-    --popover: 38 35% 89%;
-    --popover-foreground: 28 30% 25%;
-    
-    /* Primary - Forest Green 森林绿 */
-    --primary: 136 26% 39%; /* #4A7C59 */
-    --primary-foreground: 43 38% 94%;
-    
-    /* Secondary - Wood brown */
-    --secondary: 30 23% 44%; /* #8B7355 */
-    --secondary-foreground: 43 38% 94%;
-    
-    /* Muted elements */
-    --muted: 38 25% 82%;
-    --muted-foreground: 28 20% 40%;
-    
-    /* Accent - Harvest Gold 丰收金 */
-    --accent: 27 53% 65%; /* #D4A574 */
-    --accent-foreground: 28 30% 25%;
-    
-    /* Destructive */
+    /* Glassmorphism Color System */
+    --background: 230 30% 7%; /* #0f0f23 */
+    --foreground: 220 20% 96%; /* #f1f5f9 */
+    --card: 0 0% 100%; /* rgba(255,255,255,0.05) */
+    --card-foreground: 220 20% 96%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 96%;
+    --primary: 239 84% 67%; /* #6366f1 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 70% 65%; /* #8b5cf6 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 20% 65%; /* #94a3b8 */
+    --muted-foreground: 215 20% 65%;
+    --accent: 142 76% 45%; /* #10b981 */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 55% 50%;
-    --destructive-foreground: 43 38% 94%;
-    
-    /* Borders - Dark wood colors */
-    --border: 28 25% 40%; /* #8B7355 */
-    --input: 28 25% 40%;
-    --ring: 136 26% 39%;
-    
-    /* Radius - Pixel style */
-    --radius: 0.5rem;
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.25rem;
-    
-    /* Extended semantic colors */
-    --surface: 38 35% 89%;
-    --surface-elevated: 36 28% 80%;
-    --surface-pressed: 34 25% 75%;
-    
-    /* Status colors */
-    --success: 136 26% 39%; /* 森林绿 */
-    --success-foreground: 43 38% 94%;
-    --warning: 27 53% 65%; /* 丰收金 */
-    --warning-foreground: 28 30% 25%;
-    --info: 30 23% 44%; /* 木色 */
-    --info-foreground: 43 38% 94%;
-    
-    /* Stardew Valley specific colors */
-    --stardew-wood-dark: #6B5344;
-    --stardew-wood-medium: #8B7355;
-    --stardew-wood-light: #A68B6A;
-    --stardew-cream: #F5F1E8;
-    --stardew-card: #E8DCC4;
-    --stardew-card-alt: #D4C4A8;
-    --stardew-green: #4A7C59;
-    --stardew-gold: #D4A574;
-    --stardew-brown: #5C4033;
-    --stardew-grass: #6B8E23;
-    --stardew-water: #4A90A4;
-    
-    /* Glassmorphism - disabled for pixel style */
-    --glass-bg: rgba(232, 220, 196, 0.95);
-    --glass-border: rgba(139, 115, 85, 0.5);
-    --glass-border-subtle: rgba(107, 83, 68, 0.2);
-    
-    /* Shadow system - Pixel shadows */
-    --shadow-color: 28 30% 20%;
-    --shadow-xs: 2px 2px 0px #6B5344;
-    --shadow-sm: 3px 3px 0px #6B5344;
-    --shadow-md: 4px 4px 0px #6B5344;
-    --shadow-lg: 5px 5px 0px #6B5344;
-    --shadow-xl: 6px 6px 0px #6B5344;
-    
-    /* Glow effects - disabled for pixel style */
-    --glow-primary: none;
-    --glow-accent: none;
-    --glow-success: none;
-    
-    /* Border radius scale - Pixel style */
-    --radius-xs: 0.25rem;
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.5rem;
-    --radius-xl: 0.5rem;
-    --radius-2xl: 0.75rem;
-    --radius-full: 0.5rem;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100%; /* rgba(255,255,255,0.1) */
+    --input: 0 0% 100%;
+    --ring: 239 84% 67%;
+    --radius: 1.5rem;
+    /* Semantic colors */
+    --success: 142 76% 45%;
+    --warning: 38 93% 50%; /* #f59e0b */
+    --muted: 215 20% 65%;
   }
 
-  .dark {
-    /* Dark Theme - Stardew Valley Night Style */
-    --background: 28 30% 15%;
-    --foreground: 43 38% 90%;
-    
-    /* Card system - Dark wood */
-    --card: 28 25% 20%;
-    --card-foreground: 43 38% 90%;
-    --card-elevated: 28 25% 25%;
-    --card-subtle: 28 20% 18%;
-    
-    --popover: 28 25% 20%;
-    --popover-foreground: 43 38% 90%;
-    
-    /* Primary - Brighter green */
-    --primary: 136 26% 45%;
-    --primary-foreground: 43 38% 94%;
-    
-    --secondary: 30 23% 50%;
-    --secondary-foreground: 43 38% 94%;
-    
-    --muted: 28 20% 25%;
-    --muted-foreground: 38 20% 60%;
-    
-    --accent: 27 53% 55%;
-    --accent-foreground: 43 38% 94%;
-    
-    --destructive: 0 55% 55%;
-    --destructive-foreground: 43 38% 94%;
-    
-    --border: 28 20% 35%;
-    --input: 28 20% 35%;
-    --ring: 136 26% 45%;
-    
-    --surface: 28 25% 20%;
-    --surface-elevated: 28 25% 25%;
-    --surface-pressed: 28 25% 18%;
-    
-    --glass-bg: rgba(40, 35, 30, 0.95);
-    --glass-border: rgba(139, 115, 85, 0.4);
-    
-    --shadow-color: 28 30% 10%;
-    --shadow-xs: 2px 2px 0px #3D2F26;
-    --shadow-sm: 3px 3px 0px #3D2F26;
-    --shadow-md: 4px 4px 0px #3D2F26;
-    --shadow-lg: 5px 5px 0px #3D2F26;
-    --shadow-xl: 6px 6px 0px #3D2F26;
+  .light {
+    --background: 210 40% 98%; /* #f8fafc */
+    --foreground: 222 47% 11%; /* #1e293b */
+    --card: 0 0% 100%; /* rgba(255,255,255,0.7) */
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 70% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 20% 65%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 142 76% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%; /* rgba(0,0,0,0.1) */
+    --input: 0 0% 0%;
+    --ring: 239 84% 67%;
   }
 
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
-  
-  /* Smooth scrolling */
+
   html {
     scroll-behavior: smooth;
   }
 }
 
 /* ================================
-   Stardew Valley Wood Texture
+   Background Orbs
    ================================ */
 
-/* Wood grain background pattern */
-.wood-texture {
-  background-color: #E8DCC4;
-  background-image: 
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 2px,
-      rgba(107, 83, 68, 0.03) 2px,
-      rgba(107, 83, 68, 0.03) 4px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 20px,
-      rgba(139, 115, 85, 0.04) 20px,
-      rgba(139, 115, 85, 0.04) 21px
-    );
-}
-
-.dark .wood-texture {
-  background-color: #2A2520;
-  background-image: 
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 2px,
-      rgba(139, 115, 85, 0.05) 2px,
-      rgba(139, 115, 85, 0.05) 4px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 20px,
-      rgba(139, 115, 85, 0.06) 20px,
-      rgba(139, 115, 85, 0.06) 21px
-    );
-}
-
-/* Wood panel style */
-.wood-panel {
-  background: linear-gradient(180deg, #E8DCC4 0%, #D4C4A8 100%);
-  border: 3px solid #8B7355;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    4px 4px 0 #6B5344;
-}
-
-.dark .wood-panel {
-  background: linear-gradient(180deg, #3A3530 0%, #2A2520 100%);
-  border: 3px solid #5C4A3D;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    4px 4px 0 #1A1510;
-}
-
-/* ================================
-   Stardew Valley Cards
-   ================================ */
-
-/* Pixel-style card with wood borders */
-.stardew-card {
-  background: #E8DCC4;
-  border: 3px solid #8B7355;
-  border-radius: 8px;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1),
-    4px 4px 0 #6B5344;
-  transition: all 0.1s ease;
-}
-
-.stardew-card:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1),
-    5px 5px 0 #6B5344;
-}
-
-.stardew-card:active {
-  transform: translate(2px, 2px);
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1),
-    2px 2px 0 #6B5344;
-}
-
-.dark .stardew-card {
-  background: #3A3530;
-  border: 3px solid #5C4A3D;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
-    4px 4px 0 #1A1510;
-}
-
-.dark .stardew-card:hover {
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
-    5px 5px 0 #1A1510;
-}
-
-/* Inventory slot style - 背包格子 */
-.inventory-slot {
-  background: #D4C4A8;
-  border: 2px solid #8B7355;
-  border-radius: 4px;
-  box-shadow: 
-    inset 2px 2px 0 rgba(255, 255, 255, 0.3),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.15),
-    2px 2px 0 #6B5344;
-  position: relative;
-}
-
-.inventory-slot::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
-  border: 1px solid rgba(139, 115, 85, 0.3);
-  border-radius: 2px;
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
   pointer-events: none;
+  z-index: 0;
 }
 
-.dark .inventory-slot {
-  background: #35302A;
-  border: 2px solid #4A3D32;
-  box-shadow: 
-    inset 2px 2px 0 rgba(255, 255, 255, 0.05),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.3),
-    2px 2px 0 #1A1510;
+.bg-orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+  top: -200px;
+  left: -200px;
 }
 
-/* Selected inventory slot */
-.inventory-slot.selected {
-  background: #C8D4A8;
-  border-color: #4A7C59;
-  box-shadow: 
-    inset 2px 2px 0 rgba(255, 255, 255, 0.3),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.15),
-    0 0 0 2px #4A7C59,
-    2px 2px 0 #6B5344;
+.bg-orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
+  top: 50%;
+  right: -150px;
+}
+
+.bg-orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+  bottom: -100px;
+  left: 30%;
 }
 
 /* ================================
-   Stardew Valley Buttons
+   Glass Card Classes
    ================================ */
 
-/* Pixel button */
-.stardew-btn {
-  background: linear-gradient(180deg, #D4A574 0%, #B8935F 100%);
-  border: 3px solid #8B7355;
-  border-radius: 6px;
-  color: #3D2F26;
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .glass-card:hover {
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* ================================
+   Device Item
+   ================================ */
+
+.device-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+.device-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.light .device-item {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.light .device-item:hover {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   Status Dot
+   ================================ */
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ================================
+   Search Box
+   ================================ */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+.search-box:focus-within {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.search-box input::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.light .search-box {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .search-box:focus-within {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ================================
+   Theme Toggle
+   ================================ */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: inherit;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.light .theme-toggle {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* ================================
+   Docker Grid
+   ================================ */
+
+.docker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.docker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+.docker-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.docker-item .status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.light .docker-item {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.light .docker-item:hover {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   Websites Grid
+   ================================ */
+
+.websites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.site-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.site-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.site-item .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-item .site-name {
   font-weight: 600;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    3px 3px 0 #6B5344;
-  transition: all 0.1s ease;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+  font-size: 1rem;
 }
 
-.stardew-btn:hover {
-  background: linear-gradient(180deg, #DDB584 0%, #C4A36F 100%);
-  transform: translate(-1px, -1px);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    4px 4px 0 #6B5344;
+.site-item .site-url {
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.stardew-btn:active {
-  background: linear-gradient(180deg, #B8935F 0%, #A6834F 100%);
-  transform: translate(2px, 2px);
-  box-shadow: 
-    inset 0 1px 0 rgba(0, 0, 0, 0.1),
-    1px 1px 0 #6B5344;
+.light .site-item {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.dark .stardew-btn {
-  background: linear-gradient(180deg, #8B7355 0%, #6B5344 100%);
-  border-color: #4A3D32;
-  color: #F5F1E8;
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    3px 3px 0 #1A1510;
-}
-
-.dark .stardew-btn:hover {
-  background: linear-gradient(180deg, #9B8365 0%, #7B6354 100%);
-}
-
-/* Green button variant */
-.stardew-btn-green {
-  background: linear-gradient(180deg, #4A7C59 0%, #3A6C49 100%);
-  border: 3px solid #2A5C39;
-  color: #F5F1E8;
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    3px 3px 0 #1A3C29;
-}
-
-.stardew-btn-green:hover {
-  background: linear-gradient(180deg, #5A8C69 0%, #4A7C59 100%);
+.light .site-item:hover {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.1);
 }
 
 /* ================================
-   Stardew Valley Typography
-   ================================ */
-
-.stardew-title {
-  color: #5C4033;
-  font-weight: 700;
-  text-shadow: 
-    2px 2px 0 #D4C4A8,
-    -1px -1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.dark .stardew-title {
-  color: #D4C4A8;
-  text-shadow: 
-    2px 2px 0 #1A1510,
-    -1px -1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* ================================
-   Legacy Animations (kept for compatibility)
+   Animation Keyframes
    ================================ */
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInScale {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-fade-in-down {
-  animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
-}
-
-.animate-fade-in-scale {
-  animation: fadeInScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Stagger delays */
@@ -461,362 +392,47 @@
 .stagger-8 { animation-delay: 0.4s; }
 
 /* ================================
-   Legacy Card Styles (adapted for Stardew)
-   ================================ */
-
-.card-glass {
-  background: #E8DCC4;
-  border: 3px solid #8B7355;
-  border-radius: 8px;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    4px 4px 0 #6B5344;
-}
-
-.dark .card-glass {
-  background: #3A3530;
-  border: 3px solid #5C4A3D;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    4px 4px 0 #1A1510;
-}
-
-.card-hover {
-  background: #E8DCC4;
-  border: 3px solid #8B7355;
-  border-radius: 8px;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    4px 4px 0 #6B5344;
-  transition: all 0.1s ease;
-}
-
-.card-hover:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    5px 5px 0 #6B5344;
-}
-
-.dark .card-hover {
-  background: #3A3530;
-  border: 3px solid #5C4A3D;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    4px 4px 0 #1A1510;
-}
-
-.card-bento {
-  background: linear-gradient(180deg, #E8DCC4 0%, #D4C4A8 100%);
-  border: 3px solid #8B7355;
-  border-radius: 12px;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.4),
-    5px 5px 0 #6B5344;
-}
-
-.dark .card-bento {
-  background: linear-gradient(180deg, #3A3530 0%, #2A2520 100%);
-  border: 3px solid #5C4A3D;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.1),
-    5px 5px 0 #1A1510;
-}
-
-.card-feature {
-  background: linear-gradient(180deg, #EDE4D4 0%, #D4C4A8 100%);
-  border: 3px solid #8B7355;
-  border-radius: 12px;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.5),
-    6px 6px 0 #6B5344;
-}
-
-.dark .card-feature {
-  background: linear-gradient(180deg, #403530 0%, #302520 100%);
-  border: 3px solid #5C4A3D;
-  box-shadow: 
-    inset 0 2px 0 rgba(255, 255, 255, 0.1),
-    6px 6px 0 #1A1510;
-}
-
-/* ================================
-   Legacy Background Styles
-   ================================ */
-
-.bg-gradient-radial {
-  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74, 124, 89, 0.2) 0%, transparent 70%);
-}
-
-.dark .bg-gradient-radial {
-  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74, 124, 89, 0.15) 0%, transparent 70%);
-}
-
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(139, 115, 85, 0.2) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 115, 85, 0.2) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.dark .bg-grid {
-  background-image:
-    linear-gradient(rgba(139, 115, 85, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 115, 85, 0.15) 1px, transparent 1px);
-}
-
-.bg-grid-fine {
-  background-image:
-    linear-gradient(rgba(74, 124, 89, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74, 124, 89, 0.1) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* ================================
-   Legacy Glow Effects (subdued)
-   ================================ */
-
-.glow {
-  position: relative;
-}
-
-.glow::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(135deg, rgba(74, 124, 89, 0.3), rgba(212, 165, 116, 0.3));
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  filter: blur(4px);
-}
-
-.glow:hover::before {
-  opacity: 1;
-}
-
-/* ================================
-   Legacy Button Effects
-   ================================ */
-
-.btn-glow {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-glow::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s ease, height 0.6s ease;
-  border-radius: 50%;
-}
-
-.btn-glow:hover::before {
-  width: 200%;
-  height: 200%;
-}
-
-/* ================================
-   Scrollbar Styling - Wood Style
+   Scrollbar Styling
    ================================ */
 
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #D4C4A8;
-  border: 2px solid #8B7355;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #8B7355;
-  border: 2px solid #D4C4A8;
-  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6B5344;
+  background: rgba(255, 255, 255, 0.15);
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #2A2520;
-  border: 2px solid #4A3D32;
+.light ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #5C4A3D;
-  border: 2px solid #2A2520;
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
 }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #4A3D32;
-}
-
-/* ================================
-   Legacy Glass Styles (adapted)
-   ================================ */
-
-.glass {
-  background: rgba(232, 220, 196, 0.95);
-  border: 3px solid #8B7355;
-  box-shadow: 4px 4px 0 #6B5344;
-}
-
-.dark .glass {
-  background: rgba(40, 35, 30, 0.95);
-  border: 3px solid #5C4A3D;
-  box-shadow: 4px 4px 0 #1A1510;
-}
-
-.glass-light {
-  background: rgba(245, 241, 232, 0.9);
-  border: 2px solid #A68B6A;
-}
-
-.dark .glass-light {
-  background: rgba(50, 45, 40, 0.9);
-  border: 2px solid #4A3D32;
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.15);
 }
 
 /* ================================
-   Section Header Styling
+   Gradient Text Utility
    ================================ */
 
-.section-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-}
-
-.section-header::after {
-  content: '';
-  flex: 1;
-  height: 2px;
-  background: linear-gradient(90deg, #8B7355 0%, transparent 100%);
-}
-
-/* ================================
-   Wave Background (adapted)
-   ================================ */
-
-.wave-bg {
-  position: relative;
-}
-
-.wave-bg::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 200px;
-  background: linear-gradient(180deg, rgba(74, 124, 89, 0.15) 0%, transparent 100%);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
-  mask-size: cover;
-  mask-position: top;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
-  -webkit-mask-size: cover;
-  -webkit-mask-position: top;
-}
-
-/* ================================
-   Login Page Styling
-   ================================ */
-
-.login-bg {
-  background: linear-gradient(135deg, #4A7C59 0%, #3A6C49 50%, #5C4033 100%);
-}
-
-/* ================================
-   Theme Enhancements
-   ================================ */
-
-html:not(.dark) .card-hover {
-  background: linear-gradient(180deg, #E8DCC4 0%, #D4C4A8 100%);
-}
-
-html:not(.dark) .bg-card {
-  background: linear-gradient(180deg, #F0E8D4 0%, #E8DCC4 100%);
-}
-
-/* Section title styling */
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.section-title svg {
-  color: #4A7C59;
-}
-
-.dark .section-title svg {
-  color: #6A9C79;
-}
-
-/* Icon background colors - Stardew style */
-.icon-bg {
-  background: linear-gradient(135deg, var(--icon-color) 0%, var(--icon-color-light) 100%);
-}
-
-/* ================================
-   Utility Classes
-   ================================ */
-
-/* Text gradient - Stardew colors */
-.text-gradient {
-  background: linear-gradient(135deg, #4A7C59 0%, #D4A574 100%);
+.bg-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #10b981 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Border gradient - Stardew style */
-.border-gradient {
-  border: 3px solid transparent;
-  background: linear-gradient(#E8DCC4, #E8DCC4) padding-box,
-              linear-gradient(135deg, #4A7C59, #D4A574) border-box;
-}
-
-.dark .border-gradient {
-  background: linear-gradient(#3A3530, #3A3530) padding-box,
-              linear-gradient(135deg, #4A7C59, #D4A574) border-box;
-}
-
-/* Mask gradient */
-.mask-gradient-b {
-  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-}
-
-/* Backdrop blur fallback */
-.backdrop-blur-fallback {
-  background: rgba(232, 220, 196, 0.95);
-}
-
-.dark .backdrop-blur-fallback {
-  background: rgba(40, 35, 30, 0.95);
-}
-
-@supports (backdrop-filter: blur(20px)) {
-  .backdrop-blur-fallback {
-    background: rgba(232, 220, 196, 0.85);
-    backdrop-filter: blur(20px) saturate(150%);
-  }
-
-  .dark .backdrop-blur-fallback {
-    background: rgba(40, 35, 30, 0.85);
-  }
 }

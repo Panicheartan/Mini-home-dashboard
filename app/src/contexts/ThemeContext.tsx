@@ -24,11 +24,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // 保存到 localStorage
     localStorage.setItem('theme', theme);
-    // 更新 document class
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
+    // 更新 document class - 使用 .light class 进行浅色主题切换
+    if (theme === 'light') {
+      document.documentElement.classList.add('light');
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove('light');
     }
   }, [theme]);
 
