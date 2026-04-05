@@ -1,5 +1,5 @@
-import { Sun, Moon } from 'lucide-react';
-import { useTheme } from '../contexts/ThemeContext';
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 
 export function ThemeToggle() {
@@ -7,16 +7,15 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      className="rounded-full w-10 h-10 border-border bg-card hover:bg-primary/10 hover:border-primary/30 transition-all"
-      title={theme === 'light' ? '切换到暗色主题' : '切换到亮色主题'}
+      className="theme-toggle"
     >
-      {theme === 'light' ? (
-        <Moon className="h-5 w-5 text-primary" />
+      {theme === 'dark' ? (
+        <Sun className="w-5 h-5" />
       ) : (
-        <Sun className="h-5 w-5 text-primary" />
+        <Moon className="w-5 h-5" />
       )}
     </Button>
   );
